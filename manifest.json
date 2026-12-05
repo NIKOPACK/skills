@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "manager": "https://github.com/xingkongliang/skills-manager",
   "active_agents": [
     "claude_code",
@@ -46,31 +46,56 @@
           "name": "git-commit",
           "path": "skills/universal/git-commit",
           "tags": ["scope:universal", "engineering", "git"],
-          "upstream": "https://github.com/github/awesome-copilot/tree/main/skills/git-commit"
+          "upstream": "https://github.com/github/awesome-copilot/tree/main/skills/git-commit",
+          "sync": {
+            "repo": "https://github.com/github/awesome-copilot.git",
+            "branch": "main",
+            "subpath": "skills/git-commit"
+          }
         },
         {
           "name": "hallmark",
           "path": "skills/universal/hallmark",
           "tags": ["scope:universal", "design", "frontend"],
-          "upstream": "https://github.com/nutlope/hallmark/tree/main/skills/hallmark"
+          "upstream": "https://github.com/nutlope/hallmark/tree/main/skills/hallmark",
+          "sync": {
+            "repo": "https://github.com/nutlope/hallmark.git",
+            "branch": "main",
+            "subpath": "skills/hallmark"
+          }
         },
         {
           "name": "humanizer",
           "path": "skills/universal/humanizer",
           "tags": ["scope:universal", "writing"],
-          "upstream": "https://github.com/blader/humanizer"
+          "upstream": "https://github.com/blader/humanizer",
+          "sync": {
+            "repo": "https://github.com/blader/humanizer.git",
+            "branch": "main",
+            "subpath": ""
+          }
         },
         {
           "name": "j-space",
           "path": "skills/universal/j-space",
           "tags": ["scope:universal", "reasoning"],
-          "upstream": "https://github.com/tiger3807861189/j-space-cognition-suite/tree/main/j-space"
+          "upstream": "https://github.com/tiger3807861189/j-space-cognition-suite/tree/main/j-space",
+          "sync": {
+            "repo": "https://github.com/tiger3807861189/j-space-cognition-suite.git",
+            "branch": "main",
+            "subpath": "j-space"
+          }
         },
         {
           "name": "manage-skills",
           "path": "skills/universal/manage-skills",
           "tags": ["scope:universal", "meta"],
-          "upstream": "https://github.com/xingkongliang/skills-manager/tree/main/skills/manage-skills"
+          "upstream": "https://github.com/xingkongliang/skills-manager/tree/main/skills/manage-skills",
+          "sync": {
+            "repo": "https://github.com/xingkongliang/skills-manager.git",
+            "branch": "main",
+            "subpath": "skills/manage-skills"
+          }
         },
         {
           "name": "task-tree",
@@ -88,7 +113,12 @@
           "name": "ui-ux-pro-max",
           "path": "skills/universal/ui-ux-pro-max",
           "tags": ["scope:universal", "design", "frontend"],
-          "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max"
+          "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max",
+          "sync": {
+            "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+            "branch": "main",
+            "subpath": ".claude/skills/ui-ux-pro-max"
+          }
         }
       ]
     },
@@ -115,13 +145,23 @@
             "name": "orca-cli",
             "path": "skills/tool-specific/pi/orca-cli",
             "tags": ["scope:tool-specific", "tool:pi", "orca"],
-            "upstream": "https://github.com/stablyai/orca/tree/main/skills/orca-cli"
+            "upstream": "https://github.com/stablyai/orca/tree/main/skills/orca-cli",
+            "sync": {
+              "repo": "https://github.com/stablyai/orca.git",
+              "branch": "main",
+              "subpath": "skills/orca-cli"
+            }
           },
           {
             "name": "orca-computer-use",
             "path": "skills/tool-specific/pi/orca-computer-use",
             "tags": ["scope:tool-specific", "tool:pi", "orca", "computer-use"],
-            "upstream": "Orca desktop bundled skill"
+            "upstream": "https://github.com/stablyai/orca/tree/main/skills/orca-computer-use",
+            "sync": {
+              "repo": "https://github.com/stablyai/orca.git",
+              "branch": "main",
+              "subpath": "skills/orca-computer-use"
+            }
           }
         ]
       }

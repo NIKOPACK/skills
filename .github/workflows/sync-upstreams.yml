@@ -1,0 +1,42 @@
+name: Sync Upstream Open-Source Skills
+
+on:
+  schedule:
+    # Weekly on Monday at 03:17 UTC
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync open-source skills from manifest.json
+        run: python3 scripts/sync_upstreams.py --summary-file /tmp/sync-summary.md
+
+      - name: Commit and push updates if any
+        run: |
+          if [ -z "$(git status --porcelain skills/)" ]; then
+            echo "All upstream open-source skills are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add skills/
+          {
+            echo "chore: sync upstream open-source skills"
+            echo ""
+            cat /tmp/sync-summary.md
+          } > /tmp/commit-msg.txt
+          git commit -F /tmp/commit-msg.txt
+          git push origin HEAD:main

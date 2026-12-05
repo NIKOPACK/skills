@@ -51,12 +51,25 @@ skills/
 | Skill | 路径 | 标签 | 说明 | 上游来源 |
 |---|---|---|---|---|
 | `orca-cli` | `skills/tool-specific/pi/orca-cli` | `tool:pi`, `orca` | 通过 `orca` CLI 操作 worktree、终端、自动化与内置浏览器 | [stablyai/orca](https://github.com/stablyai/orca/tree/main/skills/orca-cli) |
-| `orca-computer-use` | `skills/tool-specific/pi/orca-computer-use` | `tool:pi`, `orca`, `computer-use` | 通过 `orca computer` 后台驱动本机 GUI 窗口 | Orca 内置 |
+| `orca-computer-use` | `skills/tool-specific/pi/orca-computer-use` | `tool:pi`, `orca`, `computer-use` | 通过 `orca computer` 后台驱动本机 GUI 窗口 | [stablyai/orca](https://github.com/stablyai/orca/tree/main/skills/orca-computer-use) |
 
 ---
 
 ### 3. 项目特有（`skills/project-specific/`）
 项目特有 skill 原则上留在各自项目仓库内（`.claude/skills/`、`.codex/skills/`、`.pi/skills/`、`.agents/skills/`），不污染全局目录；通用按需项目 skill 的使用规范见 [`skills/project-specific/README.md`](skills/project-specific/README.md)。
+
+---
+
+## 开源上游自动同步
+
+所有 8 个开源 skill 均在 [`manifest.json`](manifest.json) 的 `sync` 字段中绑定了官方主仓库：
+
+- **GitHub 仓库自动同步**：已配置 [`.github/workflows/sync-upstreams.yml`](.github/workflows/sync-upstreams.yml)（每周一 `03:17 UTC` 自动运行，也支持在 Actions 页面手动 `Run workflow`），调用 `python3 scripts/sync_upstreams.py` 自动同步上游变更并提交。
+- **本机 Skills Manager 同步**：本机 8 个开源 skill 均直接追踪官方主仓库，运行以下命令即可一键检查与更新：
+  ```bash
+  skills-manager-cli skills check --all
+  skills-manager-cli skills update --all
+  ```
 
 ---
 
