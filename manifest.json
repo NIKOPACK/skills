@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "manager": "https://github.com/xingkongliang/skills-manager",
+  "active_agents": [
+    "claude_code",
+    "codex",
+    "cursor",
+    "opencode",
+    "antigravity",
+    "pi"
+  ],
+  "policies": {
+    "computer_use": {
+      "claude_code": "official built-in Computer Use (no third-party computer-use skill)",
+      "codex": "official bundled computer-use@openai-bundled / unified-computer-use@openai-bundled",
+      "pi": "skills/tool-specific/pi/orca-computer-use"
+    },
+    "orca_tools": "Restricted to Pi agent only (skills/tool-specific/pi/)"
+  },
+  "categories": {
+    "universal": {
+      "preset": "Universal",
+      "scope_tag": "scope:universal",
+      "target_agents": [
+        "claude_code",
+        "codex",
+        "cursor",
+        "opencode",
+        "antigravity",
+        "pi"
+      ],
+      "skills": [
+        {
+          "name": "code-review",
+          "path": "skills/universal/code-review",
+          "tags": ["scope:universal", "engineering", "workflow"],
+          "upstream": "https://github.com/NIKOPACK/skills/tree/main/skills/universal/code-review"
+        },
+        {
+          "name": "diagnosing-bugs",
+          "path": "skills/universal/diagnosing-bugs",
+          "tags": ["scope:universal", "engineering", "debugging"],
+          "upstream": "https://github.com/NIKOPACK/skills/tree/main/skills/universal/diagnosing-bugs"
+        },
+        {
+          "name": "git-commit",
+          "path": "skills/universal/git-commit",
+          "tags": ["scope:universal", "engineering", "git"],
+          "upstream": "https://github.com/github/awesome-copilot/tree/main/skills/git-commit"
+        },
+        {
+          "name": "hallmark",
+          "path": "skills/universal/hallmark",
+          "tags": ["scope:universal", "design", "frontend"],
+          "upstream": "https://github.com/nutlope/hallmark/tree/main/skills/hallmark"
+        },
+        {
+          "name": "humanizer",
+          "path": "skills/universal/humanizer",
+          "tags": ["scope:universal", "writing"],
+          "upstream": "https://github.com/blader/humanizer"
+        },
+        {
+          "name": "j-space",
+          "path": "skills/universal/j-space",
+          "tags": ["scope:universal", "reasoning"],
+          "upstream": "https://github.com/tiger3807861189/j-space-cognition-suite/tree/main/j-space"
+        },
+        {
+          "name": "manage-skills",
+          "path": "skills/universal/manage-skills",
+          "tags": ["scope:universal", "meta"],
+          "upstream": "https://github.com/xingkongliang/skills-manager/tree/main/skills/manage-skills"
+        },
+        {
+          "name": "task-tree",
+          "path": "skills/universal/task-tree",
+          "tags": ["scope:universal", "engineering", "planning", "custom"],
+          "upstream": "https://github.com/NIKOPACK/skills/tree/main/skills/universal/task-tree"
+        },
+        {
+          "name": "tree-docs",
+          "path": "skills/universal/tree-docs",
+          "tags": ["scope:universal", "docs", "planning", "custom"],
+          "upstream": "https://github.com/NIKOPACK/skills/tree/main/skills/universal/tree-docs"
+        },
+        {
+          "name": "ui-ux-pro-max",
+          "path": "skills/universal/ui-ux-pro-max",
+          "tags": ["scope:universal", "design", "frontend"],
+          "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max"
+        }
+      ]
+    },
+    "tool_specific": {
+      "claude_code": {
+        "preset": "Tool: Claude Code",
+        "scope_tag": "scope:tool-specific",
+        "target_agents": ["claude_code"],
+        "skills": [
+          {
+            "name": "bombadil-ui-testing",
+            "path": "skills/tool-specific/claude-code/bombadil-ui-testing",
+            "tags": ["scope:tool-specific", "tool:claude_code", "testing", "ui"],
+            "upstream": "https://github.com/NIKOPACK/skills/tree/main/skills/tool-specific/claude-code/bombadil-ui-testing"
+          }
+        ]
+      },
+      "pi": {
+        "preset": "Tool: Pi",
+        "scope_tag": "scope:tool-specific",
+        "target_agents": ["pi"],
+        "skills": [
+          {
+            "name": "orca-cli",
+            "path": "skills/tool-specific/pi/orca-cli",
+            "tags": ["scope:tool-specific", "tool:pi", "orca"],
+            "upstream": "https://github.com/stablyai/orca/tree/main/skills/orca-cli"
+          },
+          {
+            "name": "orca-computer-use",
+            "path": "skills/tool-specific/pi/orca-computer-use",
+            "tags": ["scope:tool-specific", "tool:pi", "orca", "computer-use"],
+            "upstream": "Orca desktop bundled skill"
+          }
+        ]
+      }
+    },
+    "project_specific": {
+      "preset": "Project: On-Demand",
+      "scope_tag": "scope:project-specific",
+      "policy": "Project-specific skills live inside their own project repositories (e.g. .claude/skills, .codex/skills, .pi/skills, .agents/skills) or are deployed on demand via `skills-manager-cli projects deploy` without global installation."
+    }
+  }
+}

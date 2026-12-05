@@ -1,0 +1,7 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Runtime docs trees (the skill writes these into the target project, not here)
+# Uncomment if you run tree-docs from inside this repo:
+# .tree-docs/
